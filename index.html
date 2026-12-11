@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1224" />
+  <meta
+    name="description"
+    content="DigiChoice — Discover. Choose. Grow. Find useful digital products, AI tools, SaaS solutions, and productivity resources."
+  />
+  <title>DigiChoice — Digital Products That Help You Work Smarter and Grow Faster</title>
+  <style>
+    :root {
+      --navy: #0B1224;
+      --navy-2: #121D36;
+      --blue: #3B82F6;
+      --blue-hover: #2563EB;
+      --turquoise: #37D6C0;
+      --brand-grad: linear-gradient(135deg, #37D6C0 0%, #3B82F6 100%);
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #172033;
+      --muted: #64748B;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(11, 18, 36, 0.06);
+      --shadow-md: 0 10px 25px rgba(11, 18, 36, 0.08);
+      --container: 1180px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--turquoise);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--navy);
+      color: var(--surface);
+      border-bottom: 1px solid rgba(55, 214, 192, 0.16);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(55, 214, 192, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--surface);
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      background: var(--brand-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--surface);
+      border-bottom-color: var(--turquoise);
+    }
+
+    .header-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--blue);
+      color: var(--surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      min-height: 40px;
+      transition: background-color 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(55, 214, 192, 0.25);
+      background-color: var(--navy-2);
+      color: var(--surface);
+      font-size: 1.25rem;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--navy-2);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 16px 20px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--surface);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .mobile-nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .mobile-drawer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      background-color: var(--blue);
+      color: var(--surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-drawer-cta:hover {
+      background-color: var(--blue-hover);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.16), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(55, 214, 192, 0.12), transparent 45%),
+                  var(--navy);
+      color: var(--surface);
+      padding: 44px 0 56px;
+      border-bottom: 1px solid rgba(55, 214, 192, 0.14);
+    }
+
+    .hero-inner {
+      max-width: 760px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--turquoise);
+      background-color: rgba(55, 214, 192, 0.12);
+      border: 1px solid rgba(55, 214, 192, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-size: 2rem;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--surface);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 28px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      background-color: var(--blue);
+      color: var(--surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      background-color: transparent;
+      color: var(--surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border: 1px solid rgba(55, 214, 192, 0.35);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--turquoise);
+      background-color: rgba(55, 214, 192, 0.08);
+    }
+
+    /* Compact Trust Indicators */
+    .trust-strip-section {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .trust-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .trust-indicator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-grad);
+      flex-shrink: 0;
+    }
+
+    /* Store Section */
+    .store-section {
+      padding: 48px 0 56px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-hover);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-description {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    /* Search & Filter Toolbar */
+    .store-toolbar {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 40px 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background-color: var(--surface);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--text);
+      background-color: var(--border);
+    }
+
+    .results-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue-hover);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: var(--surface);
+    }
+
+    /* Product Grid & Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .product-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background-color: var(--navy-2);
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.02);
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .product-tag {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      background-color: rgba(55, 214, 192, 0.18);
+      border: 1px solid rgba(55, 214, 192, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .product-title {
+      margin: 2px 0 0;
+      font-size: 1.125rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .product-description {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .product-footer {
+      padding-top: 10px;
+    }
+
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      background-color: var(--blue);
+      color: var(--surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      background-color: var(--blue-hover);
+    }
+
+    /* Loading, Empty & Error States */
+    .state-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .state-title {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .state-message {
+      margin: 0 auto 18px;
+      max-width: 520px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background-color: var(--blue);
+      color: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .retry-btn:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .loading-skeleton-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .skeleton-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .skeleton-media {
+      aspect-ratio: 16 / 9;
+      background-color: #e2e8f0;
+    }
+
+    .skeleton-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 6px;
+      background-color: #e2e8f0;
+    }
+
+    .skeleton-line.short {
+      width: 35%;
+    }
+
+    .skeleton-line.medium {
+      width: 75%;
+    }
+
+    .skeleton-btn {
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: #e2e8f0;
+      margin-top: 8px;
+    }
+
+    /* Trust & Quality Section */
+    .quality-section {
+      padding: 56px 0;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quality-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .quality-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quality-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--navy);
+      color: var(--turquoise);
+      border: 1px solid rgba(55, 214, 192, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .quality-card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quality-card-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 44px 0 32px;
+      border-top: 1px solid rgba(55, 214, 192, 0.14);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-desc {
+      margin: 8px 0 0;
+      max-width: 520px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--turquoise);
+    }
+
+    .affiliate-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--navy-2);
+      border: 1px solid rgba(55, 214, 192, 0.18);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .affiliate-label {
+      font-weight: 700;
+      color: var(--turquoise);
+      margin-right: 6px;
+    }
+
+    .footer-bottom {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .hero-section {
+        padding: 56px 0 64px;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .trust-strip-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .product-grid,
+      .loading-skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .quality-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .mobile-menu-btn,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .desktop-nav,
+      .header-cta {
+        display: inline-flex;
+      }
+
+      .product-grid,
+      .loading-skeleton-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .quality-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .footer-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-link" aria-label="DigiChoice Home">
+        <img
+          src=""
+          alt="DigiChoice DC Logo"
+          class="brand-logo-img"
+          data-dc-logo="true"
+        />
+        <span class="brand-text-wrap">
+          <span class="brand-name">DigiChoice</span>
+          <span class="brand-tagline">Discover. Choose. Grow.</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#why-digichoice" class="nav-link">Why DigiChoice</a>
+      </nav>
+
+      <a href="#shop" class="header-cta">Shop Now</a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Open menu"
+      >
+        <span aria-hidden="true" id="mobileMenuIcon">&#9776;</span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#shop" class="mobile-nav-link">Shop</a></li>
+        <li><a href="#why-digichoice" class="mobile-nav-link">Why DigiChoice</a></li>
+      </ul>
+      <a href="#shop" class="mobile-drawer-cta" id="mobileShopCta">Shop Products</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" aria-labelledby="heroHeading">
+      <div class="container hero-inner">
+        <span class="hero-kicker">DigiChoice Digital Store</span>
+        <h1 class="hero-title" id="heroHeading">
+          Digital Products That Help You Work Smarter and Grow Faster.
+        </h1>
+        <p class="hero-subtitle">
+          Find useful digital products, powerful tools, and smart solutions designed to help you save time and achieve more.
+        </p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn-primary">Shop Products</a>
+          <a href="#why-digichoice" class="btn-secondary">Why DigiChoice</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip-section" aria-label="Store Highlights">
+      <div class="container trust-strip-grid">
+        <div class="trust-pill">
+          <span class="trust-indicator-dot" aria-hidden="true"></span>
+          <span>Carefully Selected Products</span>
+        </div>
+        <div class="trust-pill">
+          <span class="trust-indicator-dot" aria-hidden="true"></span>
+          <span>Quality-Focused Selection</span>
+        </div>
+        <div class="trust-pill">
+          <span class="trust-indicator-dot" aria-hidden="true"></span>
+          <span>Transparent Recommendations</span>
+        </div>
+        <div class="trust-pill">
+          <span class="trust-indicator-dot" aria-hidden="true"></span>
+          <span>Digital Product Access</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="store-section" id="shop" aria-labelledby="storeHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Digital Storefront</span>
+          <h2 class="section-title" id="storeHeading">Choose What Works for You</h2>
+          <p class="section-description">
+            Browse practical AI tools, SaaS platforms, templates, and software solutions. Select a product to continue to the provider page.
+          </p>
+        </div>
+
+        <div class="store-toolbar">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <label for="productSearch" class="sr-only">Search products by title, description, or category</label>
+              <input
+                type="search"
+                id="productSearch"
+                class="search-input"
+                placeholder="Search products, tools, or categories..."
+                autocomplete="off"
+              />
+              <button type="button" class="search-clear-btn" id="clearSearchBtn" hidden>Clear</button>
+            </div>
+            <div class="results-meta" id="resultsCount" aria-live="polite"></div>
+          </div>
+
+          <div class="category-filters" id="categoryFilters" role="group" aria-label="Product categories">
+            <button type="button" class="filter-btn" data-category="all" aria-pressed="true">
+              All Products
+            </button>
+          </div>
+        </div>
+
+        <div id="storeContent" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="quality-section" id="why-digichoice" aria-labelledby="qualityHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">DigiChoice Standards</span>
+          <h2 class="section-title" id="qualityHeading">Why Shop Through DigiChoice</h2>
+          <p class="section-description">
+            DigiChoice is built to help you compare and access practical digital products cleanly and transparently.
+          </p>
+        </div>
+
+        <div class="quality-grid">
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">01</div>
+            <h3 class="quality-card-title">Carefully Selected</h3>
+            <p class="quality-card-text">
+              DigiChoice features digital products, software, and practical solutions chosen to address everyday workflow and growth needs.
+            </p>
+          </article>
+
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">02</div>
+            <h3 class="quality-card-title">Quality-Focused</h3>
+            <p class="quality-card-text">
+              Each listing focuses on clear utility, relevant features, and practical value so you can compare options without clutter.
+            </p>
+          </article>
+
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">03</div>
+            <h3 class="quality-card-title">Transparent Shopping</h3>
+            <p class="quality-card-text">
+              Affiliate links and third-party product providers are disclosed clearly before you leave DigiChoice to complete a purchase.
+            </p>
+          </article>
+
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">04</div>
+            <h3 class="quality-card-title">Simple Buying Experience</h3>
+            <p class="quality-card-text">
+              Filter by category, find what fits your needs, and proceed directly to the product provider's checkout or signup page.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-link" aria-label="Back to top of DigiChoice">
+            <img
+              src=""
+              alt="DigiChoice DC Logo"
+              class="brand-logo-img"
+              data-dc-logo="true"
+            />
+            <span class="brand-text-wrap">
+              <span class="brand-name">DigiChoice</span>
+              <span class="brand-tagline">Discover. Choose. Grow.</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            DigiChoice is a digital products affiliate storefront connecting buyers with useful tools, software, and digital resources.
+          </p>
+        </div>
+
+        <div class="footer-links" aria-label="Footer Navigation">
+          <a href="#shop">Shop</a>
+          <a href="#why-digichoice">Why DigiChoice</a>
+        </div>
+      </div>
+
+      <div class="affiliate-box" role="note" aria-label="Affiliate Disclosure">
+        <span class="affiliate-label">Affiliate Disclosure:</span>
+        <span>
+          Some links on DigiChoice are affiliate links. If you purchase through these links, we may earn a commission at no additional cost to you. Purchases are completed through the relevant product provider, and the provider's terms, pricing, and delivery policies apply.
+        </span>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; <span id="copyrightYear">2026</span> DigiChoice. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DC_LOGO_SRC =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">' +
+            '<defs>' +
+              '<linearGradient id="dcGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                '<stop offset="0%" stop-color="#37D6C0"/>' +
+                '<stop offset="100%" stop-color="#3B82F6"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect width="128" height="128" rx="22" fill="#0B1224"/>' +
+            '<path d="M24 38H48C66 38 76 48 76 64C76 80 66 90 48 90H24V76H47C56 76 61 71 61 64C61 57 56 52 47 52H38V68H24V38Z" fill="url(#dcGrad)"/>' +
+            '<path d="M104 45C98 40 90 38 81 38C63 38 51 49 51 64C51 79 63 90 81 90C90 90 98 88 104 83L95 72C91 75 86 76 81 76C72 76 66 71 66 64C66 57 72 52 81 52C86 52 91 53 95 56L104 45Z" fill="url(#dcGrad)"/>' +
+          '</svg>'
+        );
+
+      const SHEET_CSV_URL =
+        "https://docs.google.com/spreadsheets/d/16zHKPCI1CO_092pxFVILb6-BR2kAJZhZNmjGYkLN008/gviz/tq?tqx=out:csv&sheet=Sheet1";
+      const DEFAULT_BUTTON_TEXT = "Buy Now";
+      const FALLBACK_PRODUCT_IMAGE =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">' +
+            '<rect width="800" height="450" fill="#121D36"/>' +
+            '<rect x="28" y="28" width="744" height="394" rx="16" fill="none" stroke="#37D6C0" stroke-opacity="0.35" stroke-width="2"/>' +
+            '<text x="400" y="212" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle">DigiChoice</text>' +
+            '<text x="400" y="252" fill="#37D6C0" font-family="Arial, sans-serif" font-size="18" font-weight="500" text-anchor="middle">Digital Product Preview</text>' +
+          '</svg>'
+        );
+
+      const state = {
+        products: [],
+        selectedCategory: "all",
+        searchQuery: "",
+        isLoading: true,
+        errorMessage: ""
+      };
+
+      const elements = {
+        mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+        mobileMenuIcon: document.getElementById("mobileMenuIcon"),
+        mobileDrawer: document.getElementById("mobileDrawer"),
+        mobileShopCta: document.getElementById("mobileShopCta"),
+        productSearch: document.getElementById("productSearch"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        resultsCount: document.getElementById("resultsCount"),
+        categoryFilters: document.getElementById("categoryFilters"),
+        storeContent: document.getElementById("storeContent"),
+        copyrightYear: document.getElementById("copyrightYear")
+      };
+
+      function initCopyrightYear() {
+        if (elements.copyrightYear) {
+          elements.copyrightYear.textContent = String(new Date().getFullYear());
+        }
+      }
+
+      function initDcLogo() {
+        const logoImages = document.querySelectorAll('img[data-dc-logo="true"]');
+        logoImages.forEach(function (img) {
+          img.src = DC_LOGO_SRC;
+        });
+      }
+
+      function initMobileNavigation() {
+        if (!elements.mobileMenuBtn || !elements.mobileDrawer) return;
+
+        function closeDrawer() {
+          elements.mobileDrawer.classList.remove("is-open");
+          elements.mobileMenuBtn.setAttribute("aria-expanded", "false");
+          elements.mobileMenuBtn.setAttribute("aria-label", "Open menu");
+          if (elements.mobileMenuIcon) {
+            elements.mobileMenuIcon.innerHTML = "&#9776;";
+          }
+        }
+
+        function openDrawer() {
+          elements.mobileDrawer.classList.add("is-open");
+          elements.mobileMenuBtn.setAttribute("aria-expanded", "true");
+          elements.mobileMenuBtn.setAttribute("aria-label", "Close menu");
+          if (elements.mobileMenuIcon) {
+            elements.mobileMenuIcon.innerHTML = "&times;";
+          }
+        }
+
+        elements.mobileMenuBtn.addEventListener("click", function () {
+          const isExpanded = elements.mobileMenuBtn.getAttribute("aria-expanded") === "true";
+          if (isExpanded) {
+            closeDrawer();
+          } else {
+            openDrawer();
+          }
+        });
+
+        elements.mobileDrawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeDrawer);
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 900) {
+            closeDrawer();
+          }
+        });
+      }
+
+      function parseCSV(csvText) {
+        const rows = [];
+        let currentRow = [];
+        let currentField = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < csvText.length; i++) {
+          const char = csvText[i];
+          const nextChar = csvText[i + 1];
+
+          if (inQuotes) {
+            if (char === '"' && nextChar === '"') {
+              currentField += '"';
+              i++;
+            } else if (char === '"') {
+              inQuotes = false;
+            } else {
+              currentField += char;
+            }
+          } else {
+            if (char === '"') {
+              inQuotes = true;
+            } else if (char === ",") {
+              currentRow.push(currentField);
+              currentField = "";
+            } else if (char === "\r" && nextChar === "\n") {
+              currentRow.push(currentField);
+              rows.push(currentRow);
+              currentRow = [];
+              currentField = "";
+              i++;
+            } else if (char === "\n" || char === "\r") {
+              currentRow.push(currentField);
+              rows.push(currentRow);
+              currentRow = [];
+              currentField = "";
+            } else {
+              currentField += char;
+            }
+          }
+        }
+
+        if (currentField.length > 0 || currentRow.length > 0) {
+          currentRow.push(currentField);
+          rows.push(currentRow);
+        }
+
+        return rows;
+      }
+
+      function normalizeHeaderName(header) {
+        return String(header || "")
+          .replace(/^\uFEFF/, "")
+          .trim()
+          .toLowerCase();
+      }
+
+      function isValidHttpUrl(rawUrl) {
+        const candidate = String(rawUrl || "").trim();
+        if (!candidate) return false;
+        try {
+          const parsed = new URL(candidate);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      function resolveCell(row, headerIndexMap, columnName, fallbackIndex) {
+        if (Object.prototype.hasOwnProperty.call(headerIndexMap, columnName)) {
+          const idx = headerIndexMap[columnName];
+          return idx >= 0 && idx < row.length ? String(row[idx] || "").trim() : "";
+        }
+        return fallbackIndex >= 0 && fallbackIndex < row.length
+          ? String(row[fallbackIndex] || "").trim()
+          : "";
+      }
+
+      function mapRowsToProducts(rows) {
+        if (!Array.isArray(rows) || rows.length === 0) {
+          return [];
+        }
+
+        const headerRow = rows[0];
+        const headerIndexMap = {};
+        let matchedAnyNamedHeader = false;
+
+        const knownColumns = ["title", "description", "tag", "image", "link", "button"];
+        headerRow.forEach(function (cell, index) {
+          const cleanName = normalizeHeaderName(cell);
+          if (cleanName && knownColumns.indexOf(cleanName) !== -1 && !(cleanName in headerIndexMap)) {
+            headerIndexMap[cleanName] = index;
+            matchedAnyNamedHeader = true;
+          }
+        });
+
+        const startRowIndex = matchedAnyNamedHeader ? 1 : 0;
+        const products = [];
+
+        for (let r = startRowIndex; r < rows.length; r++) {
+          const row = rows[r];
+          if (!Array.isArray(row)) continue;
+
+          const hasAnyNonEmptyCell = row.some(function (cell) {
+            return String(cell || "").trim().length > 0;
+          });
+          if (!hasAnyNonEmptyCell) continue;
+
+          const title = resolveCell(row, headerIndexMap, "title", 0);
+          const description = resolveCell(row, headerIndexMap, "description", 1);
+          const tag = resolveCell(row, headerIndexMap, "tag", 2);
+          const rawImage = resolveCell(row, headerIndexMap, "image", 3);
+          const rawLink = resolveCell(row, headerIndexMap, "link", 4);
+          const rawButton = resolveCell(row, headerIndexMap, "button", 5);
+
+          if (!title || !isValidHttpUrl(rawLink)) {
+            continue;
+          }
+
+          products.push({
+            title: title,
+            description: description,
+            tag: tag,
+            image: isValidHttpUrl(rawImage) ? rawImage.trim() : FALLBACK_PRODUCT_IMAGE,
+            link: rawLink.trim(),
+            button: rawButton || DEFAULT_BUTTON_TEXT
+          });
+        }
+
+        return products;
+      }
+
+      function getUniqueCategories(products) {
+        const seen = new Set();
+        const categories = [];
+
+        products.forEach(function (product) {
+          const tagValue = String(product.tag || "").trim();
+          if (!tagValue) return;
+          const key = tagValue.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            categories.push(tagValue);
+          }
+        });
+
+        return categories;
+      }
+
+      function getFilteredProducts() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const activeCat = state.selectedCategory.toLowerCase();
+
+        return state.products.filter(function (product) {
+          const matchesCategory =
+            state.selectedCategory === "all" ||
+            product.tag.toLowerCase() === activeCat;
+
+          if (!matchesCategory) return false;
+          if (!query) return true;
+
+          const haystack = [
+            product.title,
+            product.description,
+            product.tag
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          return haystack.indexOf(query) !== -1;
+        });
+      }
+
+      function renderCategoryFilters() {
+        if (!elements.categoryFilters) return;
+
+        const categories = getUniqueCategories(state.products);
+        const currentSelectedLower = state.selectedCategory.toLowerCase();
+        const stillExists =
+          state.selectedCategory === "all" ||
+          categories.some(function (cat) {
+            return cat.toLowerCase() === currentSelectedLower;
+          });
+
+        if (!stillExists) {
+          state.selectedCategory = "all";
+        }
+
+        elements.categoryFilters.innerHTML = "";
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "filter-btn";
+        allBtn.dataset.category = "all";
+        allBtn.setAttribute("aria-pressed", String(state.selectedCategory === "all"));
+        allBtn.textContent = "All Products";
+        allBtn.addEventListener("click", function () {
+          state.selectedCategory = "all";
+          renderCategoryFilters();
+          renderProductsArea();
+        });
+        elements.categoryFilters.appendChild(allBtn);
+
+        categories.forEach(function (category) {
+          const isSelected = category.toLowerCase() === state.selectedCategory.toLowerCase();
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-btn";
+          btn.dataset.category = category;
+          btn.setAttribute("aria-pressed", String(isSelected));
+          btn.textContent = category;
+          btn.addEventListener("click", function () {
+            state.selectedCategory = category;
+            renderCategoryFilters();
+            renderProductsArea();
+          });
+          elements.categoryFilters.appendChild(btn);
+        });
+      }
+
+      function renderLoadingState() {
+        if (!elements.storeContent) return;
+        if (elements.resultsCount) {
+          elements.resultsCount.textContent = "Loading...";
+        }
+
+        elements.storeContent.innerHTML = "";
+        const skeletonGrid = document.createElement("div");
+        skeletonGrid.className = "loading-skeleton-grid";
+        skeletonGrid.setAttribute("aria-busy", "true");
+        skeletonGrid.setAttribute("aria-label", "Loading digital products");
+
+        for (let i = 0; i < 3; i++) {
+          const card = document.createElement("div");
+          card.className = "skeleton-card";
+
+          const media = document.createElement("div");
+          media.className = "skeleton-media";
+
+          const body = document.createElement("div");
+          body.className = "skeleton-body";
+
+          const line1 = document.createElement("div");
+          line1.className = "skeleton-line short";
+
+          const line2 = document.createElement("div");
+          line2.className = "skeleton-line medium";
+
+          const line3 = document.createElement("div");
+          line3.className = "skeleton-line";
+
+          const btn = document.createElement("div");
+          btn.className = "skeleton-btn";
+
+          body.appendChild(line1);
+          body.appendChild(line2);
+          body.appendChild(line3);
+          body.appendChild(btn);
+          card.appendChild(media);
+          card.appendChild(body);
+          skeletonGrid.appendChild(card);
+        }
+
+        elements.storeContent.appendChild(skeletonGrid);
+      }
+
+      function renderErrorState(message) {
+        if (!elements.storeContent) return;
+        if (elements.resultsCount) {
+          elements.resultsCount.textContent = "0 products";
+        }
+
+        elements.storeContent.innerHTML = "";
+
+        const panel = document.createElement("div");
+        panel.className = "state-panel";
+        panel.setAttribute("role", "alert");
+
+        const heading = document.createElement("h3");
+        heading.className = "state-title";
+        heading.textContent = "Unable to load products right now";
+
+        const desc = document.createElement("p");
+        desc.className = "state-message";
+        desc.textContent =
+          message ||
+          "Please check your connection or verify that the Google Sheet is shared so anyone with the link can view it.";
+
+        const retryButton = document.createElement("button");
+        retryButton.type = "button";
+        retryButton.className = "retry-btn";
+        retryButton.textContent = "Retry";
+        retryButton.addEventListener("click", function () {
+          loadProducts();
+        });
+
+        panel.appendChild(heading);
+        panel.appendChild(desc);
+        panel.appendChild(retryButton);
+        elements.storeContent.appendChild(panel);
+      }
+
+      function buildProductCard(product) {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const mediaWrap = document.createElement("div");
+        mediaWrap.className = "product-media";
+
+        const img = document.createElement("img");
+        img.src = product.image || FALLBACK_PRODUCT_IMAGE;
+        img.alt = product.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", function () {
+          if (img.src !== FALLBACK_PRODUCT_IMAGE) {
+            img.src = FALLBACK_PRODUCT_IMAGE;
+          }
+        });
+
+        mediaWrap.appendChild(img);
+        card.appendChild(mediaWrap);
+
+        const body = document.createElement("div");
+        body.className = "product-body";
+
+        if (product.tag) {
+          const badge = document.createElement("span");
+          badge.className = "product-tag";
+          badge.textContent = product.tag;
+          body.appendChild(badge);
+        }
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "product-title";
+        titleEl.textContent = product.title;
+        body.appendChild(titleEl);
+
+        if (product.description) {
+          const descEl = document.createElement("p");
+          descEl.className = "product-description";
+          descEl.textContent = product.description;
+          body.appendChild(descEl);
+        }
+
+        const footer = document.createElement("div");
+        footer.className = "product-footer";
+
+        const buyLink = document.createElement("a");
+        buyLink.className = "buy-btn";
+        buyLink.href = product.link;
+        buyLink.target = "_blank";
+        buyLink.rel = "noopener noreferrer nofollow";
+        buyLink.textContent = product.button || DEFAULT_BUTTON_TEXT;
+        buyLink.setAttribute("aria-label", (product.button || DEFAULT_BUTTON_TEXT) + " - " + product.title);
+
+        footer.appendChild(buyLink);
+        body.appendChild(footer);
+        card.appendChild(body);
+
+        return card;
+      }
+
+      function renderProductsArea() {
+        if (!elements.storeContent) return;
+
+        if (state.isLoading) {
+          renderLoadingState();
+          return;
+        }
+
+        if (state.errorMessage) {
+          renderErrorState(state.errorMessage);
+          return;
+        }
+
+        const filtered = getFilteredProducts();
+
+        if (elements.resultsCount) {
+          const count = filtered.length;
+          elements.resultsCount.textContent =
+            count === 1 ? "1 product" : count + " products";
+        }
+
+        elements.storeContent.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const panel = document.createElement("div");
+          panel.className = "state-panel";
+
+          const heading = document.createElement("h3");
+          heading.className = "state-title";
+          heading.textContent =
+            state.products.length === 0
+              ? "No products available yet"
+              : "No matching products found";
+
+          const message = document.createElement("p");
+          message.className = "state-message";
+          message.textContent =
+            state.products.length === 0
+              ? "Add product rows with a valid title and purchase link in your Google Sheet to display them here."
+              : "Try clearing your search term or selecting All Products.";
+
+          panel.appendChild(heading);
+          panel.appendChild(message);
+
+          if (state.products.length > 0 && (state.searchQuery || state.selectedCategory !== "all")) {
+            const resetBtn = document.createElement("button");
+            resetBtn.type = "button";
+            resetBtn.className = "retry-btn";
+            resetBtn.textContent = "Reset Filters";
+            resetBtn.addEventListener("click", function () {
+              state.searchQuery = "";
+              state.selectedCategory = "all";
+              if (elements.productSearch) {
+                elements.productSearch.value = "";
+              }
+              if (elements.clearSearchBtn) {
+                elements.clearSearchBtn.hidden = true;
+              }
+              renderCategoryFilters();
+              renderProductsArea();
+            });
+            panel.appendChild(resetBtn);
+          }
+
+          elements.storeContent.appendChild(panel);
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "product-grid";
+
+        filtered.forEach(function (product) {
+          grid.appendChild(buildProductCard(product));
+        });
+
+        elements.storeContent.appendChild(grid);
+      }
+
+      function initSearchAndFilters() {
+        if (elements.productSearch) {
+          elements.productSearch.addEventListener("input", function (event) {
+            state.searchQuery = String(event.target.value || "");
+            if (elements.clearSearchBtn) {
+              elements.clearSearchBtn.hidden = state.searchQuery.trim().length === 0;
+            }
+            if (!state.isLoading && !state.errorMessage) {
+              renderProductsArea();
+            }
+          });
+        }
+
+        if (elements.clearSearchBtn) {
+          elements.clearSearchBtn.addEventListener("click", function () {
+            state.searchQuery = "";
+            if (elements.productSearch) {
+              elements.productSearch.value = "";
+              elements.productSearch.focus();
+            }
+            elements.clearSearchBtn.hidden = true;
+            if (!state.isLoading && !state.errorMessage) {
+              renderProductsArea();
+            }
+          });
+        }
+      }
+
+      async function loadProducts() {
+        state.isLoading = true;
+        state.errorMessage = "";
+        renderProductsArea();
+
+        try {
+          const response = await fetch(SHEET_CSV_URL, {
+            method: "GET",
+            cache: "no-store"
+          });
+
+          if (!response.ok) {
+            throw new Error("Request failed with status " + response.status);
+          }
+
+          const csvText = await response.text();
+          if (!csvText || !csvText.trim()) {
+            throw new Error("The spreadsheet returned empty data.");
+          }
+
+          const trimmedStart = csvText.trim().slice(0, 120).toLowerCase();
+          if (trimmedStart.indexOf("<!doctype html") !== -1 || trimmedStart.indexOf("<html") !== -1) {
+            throw new Error(
+              "Google returned a sign-in or access page instead of CSV data. Make sure the Google Sheet is shared with anyone who has the link."
+            );
+          }
+
+          const rows = parseCSV(csvText);
+          const mappedProducts = mapRowsToProducts(rows);
+
+          state.products = mappedProducts;
+          state.isLoading = false;
+          state.errorMessage = "";
+
+          renderCategoryFilters();
+          renderProductsArea();
+        } catch (err) {
+          state.isLoading = false;
+          state.errorMessage =
+            (err && err.message) ||
+            "Could not load products from Google Sheets.";
+          renderProductsArea();
+        }
+      }
+
+      initCopyrightYear();
+      initDcLogo();
+      initMobileNavigation();
+      initSearchAndFilters();
+      loadProducts();
+    })();
+  </script>
+</body>
+</html>
