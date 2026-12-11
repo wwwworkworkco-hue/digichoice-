@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101B35">
+  <meta name="description" content="Discover useful digital tools, software and online products with DigiChoice.">
+  <title>DigiChoice — Discover. Choose. Grow.</title>
+  <style>
+    :root{--navy:#101B35;--navy2:#172746;--teal:#37D6C0;--ink:#172238;--muted:#68758a;--bg:#f5f7fb;--white:#fff;--line:#e6ebf2;--shadow:0 12px 34px rgba(16,27,53,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+    header:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(55,214,192,.09);right:-150px;top:-220px}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.5px;font-size:21px}.brandmark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--teal);color:var(--navy);font-weight:950}
+    .nav-note{font-size:12px;color:#b9c5d8}
+    .hero{position:relative;z-index:1;padding:46px 0 58px;max-width:720px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:750;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(55,214,192,.12)}
+    h1{font-size:clamp(36px,7vw,62px);line-height:1.04;letter-spacing:-2.5px;margin:18px 0 14px;font-weight:850}
+    h1 span{color:var(--teal)}.hero p{font-size:16px;line-height:1.7;color:#c5cede;max-width:560px;margin:0}
+    main{padding:30px 0 64px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .section-head h2{font-size:23px;letter-spacing:-.7px;margin:0 0 5px;color:var(--navy)}.section-head p{margin:0;color:var(--muted);font-size:13px}
+    .count{font-size:12px;color:var(--muted);white-space:nowrap}
+    .search-wrap{position:relative;margin:20px 0 22px}.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#8390a4}
+    #search{width:100%;height:54px;border:1px solid var(--line);border-radius:15px;background:#fff;padding:0 16px 0 46px;font-size:15px;outline:none;box-shadow:0 4px 14px rgba(16,27,53,.035);color:var(--ink)}
+    #search:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(55,214,192,.13)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px rgba(16,27,53,.035);display:flex;flex-direction:column;min-width:0;transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .thumb{height:178px;background:linear-gradient(135deg,#e9f7f5,#e9edf7);position:relative;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .code{position:absolute;top:12px;left:12px;background:rgba(16,27,53,.92);color:#fff;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800;letter-spacing:.5px}
+    .tag{display:inline-flex;align-self:flex-start;background:#e9fbf8;color:#087f72;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.55px;text-transform:uppercase}
+    .card-body{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+    .card h3{font-size:17px;line-height:1.3;letter-spacing:-.3px;color:var(--navy);margin:12px 0 7px}
+    .desc{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;white-space:pre-line}
+    .visit{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;background:var(--navy);color:#fff;border:0;border-radius:11px;min-height:46px;font-size:13px;font-weight:800;transition:background .18s}
+    .visit:hover{background:#21385f}.visit svg{width:15px;height:15px;stroke:var(--teal)}
+    .state{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #d7deea;border-radius:16px;padding:34px 18px;color:var(--muted);font-size:14px;line-height:1.6}
+    .spinner{width:22px;height:22px;border:2px solid #dce5ee;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
+    footer{background:var(--navy);color:#aebbd0;padding:24px 0;font-size:12px}.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}.foot strong{color:#fff}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.shell{width:min(100% - 24px,480px)}.nav{height:62px}.brand{font-size:19px}.nav-note{font-size:10px}.hero{padding:38px 0 44px}h1{letter-spacing:-1.7px}.hero p{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.thumb{height:128px}.card{border-radius:14px}.card-body{padding:11px}.card h3{font-size:14px;margin:9px 0 6px}.desc{font-size:11px;line-height:1.5;-webkit-line-clamp:3;margin-bottom:13px}.visit{min-height:42px;font-size:11px;border-radius:9px}.tag{font-size:9px;padding:5px 7px}.code{top:8px;left:8px;padding:5px 7px;font-size:10px}.section-head h2{font-size:20px}.section-head p{font-size:11px}.count{font-size:10px}}
+    @media(max-width:360px){.grid{grid-template-columns:1fr}.thumb{height:180px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <nav class="nav">
+        <a class="brand" href="#" aria-label="DigiChoice home"><span class="brandmark">dc</span><span>DigiChoice</span></a>
+        <span class="nav-note">Discover. Choose. Grow.</span>
+      </nav>
+      <div class="hero">
+        <div class="eyebrow"><span class="dot"></span> DIGITAL DISCOVERY</div>
+        <h1>Find the tools<br>that <span>move you forward.</span></h1>
+        <p>Discover useful digital products, smart tools and services selected to help you work, create and grow.</p>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="section-head">
+      <div><h2>Explore digital tools</h2><p>Handpicked tools for your next big idea.</p></div>
+      <span class="count" id="count" aria-live="polite">Loading products…</span>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+      <input id="search" type="search" placeholder="Search by product number, name or description…" autocomplete="off" aria-label="Search products">
+    </div>
+    <section class="grid" id="products" aria-live="polite">
+      <div class="state"><div class="spinner"></div>Loading the latest products…</div>
+    </section>
+  </main>
+  <footer><div class="shell foot"><span><strong>DigiChoice</strong> · Discover. Choose. Grow.</span><span>© <span id="year"></span> DigiChoice</span></div></footer>
+<script>
+(() => {
+  "use strict";
+  const CSV_URL = "https://docs.google.com/spreadsheets/d/16zHKPCI1CO_092pxFVILb6-BR2kAJZhZNmjGYkLN008/gviz/tq?tqx=out:csv";
+  const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172746"/><stop offset="1" stop-color="#37D6C0"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="650" cy="80" r="190" fill="#fff" opacity=".08"/><text x="50%" y="48%" text-anchor="middle" font-family="Arial,sans-serif" font-size="74" font-weight="700" fill="white">DigiChoice</text><text x="50%" y="60%" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#d9fff9">Discover. Choose. Grow.</text></svg>`
+  );
+  const grid = document.getElementById("products");
+  const search = document.getElementById("search");
+  const count = document.getElementById("count");
+  let products = [];
+
+  // CSV parser that supports commas, quotes and newlines inside quoted cells.
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (quoted) {
+        if (ch === '"' && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else cell += ch;
+      } else {
+        if (ch === '"') quoted = true;
+        else if (ch === ",") { row.push(cell); cell = ""; }
+        else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (ch !== "\r") cell += ch;
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function clean(value) { return String(value ?? "").trim(); }
+  function safeUrl(value) {
+    try { const u = new URL(clean(value)); return ["https:", "http:"].includes(u.protocol) ? u.href : ""; }
+    catch { return ""; }
+  }
+  function escapeText(value) { return clean(value); }
+
+  function makeProducts(rows) {
+    if (!rows.length) return [];
+    const headers = rows[0].map(v => clean(v).toLowerCase().replace(/^\uFEFF/, ""));
+    const required = ["code","title","description","tag","image","link","button"];
+    const indexes = Object.fromEntries(required.map(k => [k, headers.indexOf(k)]));
+    if (indexes.title < 0 || indexes.link < 0) throw new Error("CSV headers must include title and link.");
+    return rows.slice(1).reverse().map(r => {
+      const get = k => indexes[k] < 0 ? "" : clean(r[indexes[k]]);
+      return {
+        code: get("code"),
+        title: get("title"),
+        description: get("description"),
+        tag: get("tag"),
+        image: safeUrl(get("image")) || FALLBACK_IMAGE,
+        link: safeUrl(get("link")),
+        button: get("button") || "Explore Product"
+      };
+    }).filter(p => p.title && p.link);
+  }
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function render(list) {
+    grid.replaceChildren();
+    count.textContent = `${list.length} ${list.length === 1 ? "product" : "products"}`;
+    if (!list.length) {
+      grid.append(el("div", "state", products.length ? "No products match your search. Try another keyword." : "No products are available yet. Please check back soon."));
+      return;
+    }
+    list.forEach((p, i) => {
+      const card = el("article", "card");
+      const thumb = el("div", "thumb");
+      const img = document.createElement("img");
+      img.src = p.image; img.alt = p.title; img.loading = i < 4 ? "eager" : "lazy";
+      img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMAGE; };
+      const code = el("span", "code", p.code || `#${String(i + 1).padStart(2, "0")}`);
+      thumb.append(img, code);
+      const body = el("div", "card-body");
+      if (p.tag) body.append(el("span", "tag", p.tag));
+      body.append(el("h3", "", p.title));
+      body.append(el("p", "desc", p.description || "Discover more about this digital product."));
+      const link = document.createElement("a");
+      link.className = "visit"; link.href = p.link; link.target = "_blank"; link.rel = "noopener noreferrer sponsored";
+      link.append(document.createTextNode(p.button));
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arrow.setAttribute("viewBox", "0 0 24 24"); arrow.setAttribute("fill", "none"); arrow.setAttribute("stroke-width", "2"); arrow.setAttribute("stroke-linecap", "round"); arrow.setAttribute("stroke-linejoin", "round");
+      arrow.innerHTML = '<path d="M7 17 17 7M7 7h10v10"/>'; link.append(arrow);
+      body.append(link); card.append(thumb, body); grid.append(card);
+    });
+  }
+  function filterProducts() {
+    const q = search.value.trim().toLowerCase();
+    if (!q) return render(products);
+    render(products.filter(p => [p.code,p.title,p.description,p.tag].some(v => v.toLowerCase().includes(q))));
+  }
+  async function loadProducts() {
+    try {
+      const response = await fetch(CSV_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Could not load the sheet (HTTP ${response.status}).`);
+      const csv = await response.text();
+      products = makeProducts(parseCSV(csv));
+      filterProducts();
+    } catch (error) {
+      console.error("DigiChoice product loading error:", error);
+      grid.replaceChildren(el("div", "state", "Products could not be loaded. Make sure the Google Sheet is shared as “Anyone with the link — Viewer”, and that the CSV link is correct. Then refresh this page."));
+      count.textContent = "Unable to load";
+    }
+  }
+  search.addEventListener("input", filterProducts);
+  document.getElementById("year").textContent = new Date().getFullYear();
+  loadProducts();
+})();
+</script>
+</body>
+</html>
